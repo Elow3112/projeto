@@ -1,18 +1,69 @@
-# Batalha Naval - Projeto de Fundamentos de Programação
+# 🚢 Batalha Naval - Projeto de Fundamentos de Programação
 
-## Descrição
-Projeto final desenvolvido no âmbito da disciplina de Programação. O objetivo deste projeto é implementar o clássico jogo de estratégia Batalha Naval, permitindo aos jogadores posicionar a sua frota numa grelha e tentar afundar os navios do adversário através de coordenadas, contando com um adversário controlado por Inteligência Artificial.
+> Aplicação de um jogo de estratégia com adversário computacional desenvolvida em Python no âmbito da unidade curricular de Fundamentos de Programação.
 
-## Tecnologias Utilizadas
-* **Python 3.x**
-* **Git & GitHub**
+---
 
-## Equipa
+## 👥 Equipa
+
 * Elowann Anousit Banh - pv35388
 * Shanila Danilo Delivane - pv36209
 
-## Estado do Projeto
-* **Sprint 1:** Análise e Planeamento (Concluído)
-* **Sprint 2:** Desenvolvimento do Protótipo (Brevemente)
-* **Sprint 3:** Consolidação e Validação (Brevemente)
-* **Sprint 4:** Finalização e Apresentação (Brevemente)
+---
+
+## 📋 Descrição do Projeto
+
+O projeto consiste no desenvolvimento do clássico jogo de tabuleiro **Batalha Naval** em **Python**. O objetivo principal é proporcionar uma experiência de jogo interativa contra o computador (adversário computacional), aplicando boas práticas de programação modular, estruturas de dados adequadas, tratamento de exceções e persistência de dados.
+
+O projeto está a ser desenvolvido em sprints, seguindo metodologias ágeis com o apoio do GitHub Projects.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+* **Linguagem:** Python 
+* **Ambiente de Desenvolvimento:** Visual Studio Code
+* **Controlo de Versões:** Git & GitHub
+* **Interface:** Consola / Terminal
+
+---
+
+## 🚀 Instalação e Execução
+
+Para correr o projeto na vossa máquina local, sigam os passos abaixo:
+
+1. **Clonar o repositório:**
+   `git clone https://github.com/Elow3112/projeto.git`
+
+2. **Navegar até ao diretório do projeto:**
+   `cd projeto`
+
+3. **Executar a aplicação:**
+   `python src/main.py`
+
+---
+
+## 📂 Estrutura do Projeto
+
+A estrutura de diretórios do repositório segue as recomendações estabelecidas:
+
+    projeto/
+    ├── src/                # Código-fonte da aplicação
+    ├── data/               # Ficheiros de dados / persistência (JSON, CSV, TXT)
+    ├── tests/              # Testes unitários e de sistema
+    ├── docs/               # Documentação técnica e manual de utilizador
+    ├── screenshots/        # Capturas de ecrã da aplicação
+    ├── README.md           # Descrição e guia do projeto
+    └── requirements.txt    # Dependências do projeto
+
+---
+
+## 🎮 Demonstração
+
+*As capturas de ecrã e demonstrações visuais da aplicação serão adicionadas nos próximos sprints (Sprint 2 e Sprint 3).*
+
+---
+
+## 📚 Documentação
+
+A documentação detalhada, o manual de utilizador e os relatórios técnicos estão disponíveis na pasta `docs/` e através do [GitHub Pages](https://elow3112.github.io/projeto/) *(a atualizar no decorrer do projeto)*.
