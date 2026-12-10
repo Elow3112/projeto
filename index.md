@@ -28,13 +28,15 @@ Os jogos de estratégia clássicos oferecem um contexto ideal para aplicar algor
 ## 📸 Capturas de Ecrã
 
 ### Jogo em Execução
-![Jogo em execução na consola](screenshots/jogo_consola.png)
+![Jogo em execução na consola](screenshots/gamepic1.png)
+![Jogo em execução na consola](screenshots/gamepic23.png)
 
 ### Testes Automatizados
-![Execução dos testes unitários](screenshots/testes_unitarios.png)
+![Execução dos testes unitários](screenshots/testpic6.png)
 
-### Persistência de Dados (JSON / CSV / TXT)
-![Gravação de partida e ficheiros na pasta data](screenshots/persistencia_dados.png)
+### Persistência de Dados3
+![Gravação de partida e ficheiros na pasta data](screenshots/savepic1.png)
+![Gravação de partida e ficheiros na pasta data](screenshots/savepic23.png)
 
 ---
 
