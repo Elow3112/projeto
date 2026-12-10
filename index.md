@@ -29,14 +29,14 @@ Os jogos de estratégia clássicos oferecem um contexto ideal para aplicar algor
 
 ### Jogo em Execução
 ![Jogo em execução na consola](screenshots/gamepic1.png)
-![Jogo em execução na consola](screenshots/gamepic23.png)
+![Jogo em execução na consola](screenshots/gamepic2.png)
 
 ### Testes Automatizados
-![Execução dos testes unitários](screenshots/testpic6.png)
+![Execução dos testes unitários](screenshots/testpic.png)
 
 ### Persistência de Dados3
-![Gravação de partida e ficheiros na pasta data](screenshots/savepic1.png)
-![Gravação de partida e ficheiros na pasta data](screenshots/savepic23.png)
+![Gravação de partida e ficheiros na pasta data](screenshots/savepic.png)
+![Gravação de partida e ficheiros na pasta data](screenshots/savepic2.png)
 
 ---
 
