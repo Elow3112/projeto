@@ -1,7 +1,9 @@
 import csv
 import json
 import os
+import sqlite3
 from datetime import datetime
+from contextlib import closing
 
 # Caminho da pasta onde ficarão guardados os ficheiros de persistência de dados
 PASTA_DADOS = "data"
@@ -113,8 +115,6 @@ def carregar_jogo_json():
         print(f"⚠️ Erro ao carregar o jogo guardado (JSON): {e}")
         return None
 
-import sqlite3
-
 FICHEIRO_DB = os.path.join(PASTA_DADOS, "batalha_naval.db")  # Base de dados relacional SQLite
 
 
@@ -148,15 +148,15 @@ def registar_partida_bd(vencedor, tiros_jogador):
     inicializar_bd()
     agora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     try:
-        with sqlite3.connect(FICHEIRO_DB) as conn:
-            cursor = conn.cursor()
-            cursor.execute(
-                "INSERT INTO partidas (data_hora, vencedor, tiros_jogador) VALUES (?, ?, ?)",
-                (agora, vencedor, tiros_jogador),
-            )
-            conn.commit()
+        with closing(sqlite3.connect(FICHEIRO_DB)) as conn:
+            with conn:
+                conn.execute(
+                    "INSERT INTO partidas (data_hora, vencedor, tiros_jogador) VALUES (?, ?, ?)",
+                    (agora, vencedor, tiros_jogador),
+                )
     except sqlite3.Error as e:
         print(f"⚠️ Erro ao inserir partida na base de dados: {e}")
+
 
 
 def obter_resumo_bd():
