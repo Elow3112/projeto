@@ -112,3 +112,70 @@ def carregar_jogo_json():
         # Trata falhas de leitura, JSON mal formatado ou chaves em falta sem crashar o programa
         print(f"⚠️ Erro ao carregar o jogo guardado (JSON): {e}")
         return None
+
+import sqlite3
+
+FICHEIRO_DB = os.path.join(PASTA_DADOS, "batalha_naval.db")  # Base de dados relacional SQLite
+
+
+def inicializar_bd():
+    """
+    Cria a base de dados SQLite e a tabela 'partidas' caso ainda não existam.
+    """
+    garantir_pasta_dados()
+    try:
+        with sqlite3.connect(FICHEIRO_DB) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                """
+                CREATE TABLE IF NOT EXISTS partidas (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    data_hora TEXT NOT NULL,
+                    vencedor TEXT NOT NULL,
+                    tiros_jogador INTEGER NOT NULL
+                )
+                """
+            )
+            conn.commit()
+    except sqlite3.Error as e:
+        print(f"⚠️ Erro ao inicializar a base de dados SQLite: {e}")
+
+
+def registar_partida_bd(vencedor, tiros_jogador):
+    """
+    Guarda o resultado de uma partida concluída na tabela 'partidas' da base de dados SQLite.
+    """
+    inicializar_bd()
+    agora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    try:
+        with sqlite3.connect(FICHEIRO_DB) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                "INSERT INTO partidas (data_hora, vencedor, tiros_jogador) VALUES (?, ?, ?)",
+                (agora, vencedor, tiros_jogador),
+            )
+            conn.commit()
+    except sqlite3.Error as e:
+        print(f"⚠️ Erro ao inserir partida na base de dados: {e}")
+
+
+def obter_resumo_bd():
+    """
+    Devolve um dicionário com o total de vitórias do jogador, derrotas e lista de tiros por partida.
+    """
+    inicializar_bd()
+    resumo = {"vitorias_jogador": 0, "vitorias_computador": 0, "tiros": []}
+    try:
+        with sqlite3.connect(FICHEIRO_DB) as conn:
+            cursor = conn.cursor()
+            cursor.execute("SELECT vencedor, tiros_jogador FROM partidas ORDER BY id ASC")
+            registos = cursor.fetchall()
+            for vencedor, tiros in registos:
+                resumo["tiros"].append(tiros)
+                if vencedor == "Jogador":
+                    resumo["vitorias_jogador"] += 1
+                else:
+                    resumo["vitorias_computador"] += 1
+    except sqlite3.Error as e:
+        print(f"⚠️ Erro ao consultar a base de dados: {e}")
+    return resumo
