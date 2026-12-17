@@ -60,7 +60,18 @@ A estrutura de diretórios do repositório segue as recomendações estabelecida
 
 ## 🎮 Demonstração
 
-*As capturas de ecrã e demonstrações visuais da aplicação serão adicionadas nos próximos sprints (Sprint 2 e Sprint 3).*
+### Jogo em Execução
+![Jogo em execução](screenshots/gamepic1.png)
+![Jogo em execução](screenshots/gamepic2.png)
+
+
+### Testes Unitários
+![Testes unitários](screenshots/testpic.png)
+
+### Persistência de Dados
+![Persistência de dados](screenshots/savepic.png)
+![Persistência de dados](screenshots/savepic2.png)
+
 
 ---
 
