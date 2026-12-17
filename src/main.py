@@ -4,6 +4,7 @@ from persistencia import (
     guardar_jogo_json,
     registar_estatistica_csv,
     registar_evento_txt,
+    registar_partida_bd,
 )
 from tabuleiro import (
     TAMANHO,
@@ -126,6 +127,7 @@ def jogar():
         if frota_afundada(tab_computador):
             print("\n🎉 PARABÉNS! Afundaste toda a frota inimiga!")
             registar_estatistica_csv("Jogador", tiros_jogador)
+            registar_partida_bd("Jogador", tiros_jogador)
             registar_evento_txt(f"Vitória do Jogador em {tiros_jogador} tiros.")
             break
 
@@ -147,6 +149,7 @@ def jogar():
         if frota_afundada(tab_jogador):
             print("\n💀 DERROTA! O computador destruiu a tua frota.")
             registar_estatistica_csv("Computador", tiros_jogador)
+            registar_partida_bd("Computador", tiros_jogador)
             registar_evento_txt(f"Vitória do Computador após {tiros_jogador} tiros do jogador.")
             break
 
